@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register Complaint</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    html, body { height: 100%; }
+
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(45,130,255,0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(140,90,255,0.14), transparent 48%),
+        linear-gradient(135deg,#f7f9ff,#eef2ff 55%,#f7fbff);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color:#0b1220;
+      transition: background .25s, color .25s;
+    }
+
+    body.dark-mode{
+      color:#eef3ff;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(45,130,255,0.23), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(140,90,255,0.22), transparent 45%),
+        linear-gradient(135deg,#0b1220,#111c2f 55%,#0c1322);
+    }
+
+    .glass{
+      background: rgba(255,255,255,0.58);
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(8, 18, 38, 0.14);
+    }
+    .glass-dark{
+      background: rgba(20, 24, 34, 0.52);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.38);
+    }
+
+    .top-header{ margin-top: 12px; }
+    .top-header .inner{ padding: 14px 16px; }
+    .brand-title{ font-weight: 900; letter-spacing:.2px; margin:0; font-size:18px; }
+    .brand-sub{ font-size: 13px; color: rgba(11,18,32,0.65); }
+    body.dark-mode .brand-sub{ color: rgba(255,255,255,0.7); }
+
+    .logo{
+      height: 78px; width: 78px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.55);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.10);
+    }
+    body.dark-mode .logo{ border-color: rgba(255,255,255,0.18); }
+
+    .navbar-wrap{ margin-top: 12px; }
+    .navbar-glass{ padding: 10px 12px; border-radius: 18px; }
+    .navbar-nav{
+      display:flex; flex-direction:row; gap: 8px;
+      align-items:center; white-space:nowrap;
+      flex-wrap: wrap; justify-content:flex-end;
+    }
+    .nav-link{
+      font-size: 14px;
+      padding: 9px 12px !important;
+      border-radius: 14px;
+      transition: background .18s ease, transform .18s ease;
+      color: rgba(11,18,32,0.88) !important;
+      text-decoration: none;
+    }
+    .nav-link:hover{ background: rgba(255,255,255,0.55); transform: translateY(-1px); }
+    body.dark-mode .nav-link{ color: rgba(255,255,255,0.88) !important; }
+    body.dark-mode .nav-link:hover{ background: rgba(255,255,255,0.08); }
+
+    .nav-link.logout{
+      background: rgba(255, 59, 92, 0.12);
+      border: 1px solid rgba(255, 59, 92, 0.20);
+      color: #b4001e !important;
+    }
+    .nav-link.logout:hover{ background: rgba(255, 59, 92, 0.16); }
+    body.dark-mode .nav-link.logout{
+      color:#ffd2dc !important;
+      background: rgba(255, 59, 92, 0.14);
+      border-color: rgba(255, 59, 92, 0.22);
+    }
+
+    .theme-toggle{
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.65);
+      color: #0b1220;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+    body.dark-mode .theme-toggle{
+      background: rgba(20, 24, 34, 0.62);
+      border-color: rgba(255,255,255,0.12);
+      color:#fff;
+      box-shadow: 0 14px 38px rgba(0,0,0,0.35);
+    }
+
+    .content-card{ padding: 18px; margin: 18px 0 24px; }
+
+    .form-control, .form-select, textarea{
+      background: rgba(255,255,255,0.35) !important;
+      border: 1px solid rgba(255,255,255,0.55) !important;
+      border-radius: 14px !important;
+    }
+    body.dark-mode .form-control,
+    body.dark-mode .form-select,
+    body.dark-mode textarea{
+      background: rgba(255,255,255,0.08) !important;
+      border-color: rgba(255,255,255,0.14) !important;
+      color:#fff !important;
+    }
+    body.dark-mode .form-control::placeholder,
+    body.dark-mode textarea::placeholder{
+      color: rgba(255,255,255,0.55) !important;
+    }
+    body.dark-mode select.form-select{ color-scheme: dark; }
+    body.dark-mode select option{ background:#111827; color:#fff; }
+
+    .btn-soft{
+      background: rgba(255,255,255,0.35);
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 14px;
+    }
+    body.dark-mode .btn-soft{
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.14);
+      color:#fff;
+    }
+
+    .site-footer{ padding: 18px 0 22px; }
+    .footer-card{ padding: 14px 16px; text-align:center; }
+    .footer-muted{ font-size: 13px; color: rgba(11,18,32,0.65); }
+    body.dark-mode .footer-muted{ color: rgba(255,255,255,0.65); }
+    .divider{ height:1px; background: rgba(11,18,32,0.08); margin: 10px auto; width: min(420px, 92%); }
+    body.dark-mode .divider{ background: rgba(255,255,255,0.10); }
+
+    /* ✅ CAPTCHA UI (ADDED) */
+    .captcha-box{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    body.dark-mode .captcha-box{
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.14);
+    }
+    .captcha-text{
+      font-weight: 900;
+      letter-spacing: .35em;
+      white-space: nowrap;
+      user-select: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="top-header">
+    <div class="container">
+      <div id="topHeaderCard" class="glass">
+        <div class="inner d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div class="d-flex align-items-center">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" alt="Logo" class="logo">
+            <div class="ms-3">
+              <h5 class="brand-title">Online Complaint Management System</h5>
+              <div class="brand-sub">
+                Welcome, <strong>{{ session.get('username') }}</strong> 👋
+              </div>
+            </div>
+          </div>
+
+          <button onclick="toggleTheme()" class="theme-toggle" id="themeToggle" title="Toggle theme">
+            <i class="bi bi-moon-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrap">
+    <div class="container">
+      <nav id="mainNavbar" class="glass navbar-glass">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}"><i class="bi bi-grid"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link logout" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container py-4">
+    <div id="contentCard" class="glass content-card">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+          <h4 class="fw-bold mb-1"><i class="bi bi-plus-circle"></i> Register Complaint</h4>
+          <div class="small text-muted">Submit a new complaint quickly and securely.</div>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-soft">
+          <i class="bi bi-arrow-left"></i> Back
+        </a>
+      </div>
+
+      <!-- ✅ NOTE: logic unchanged, just added captcha fields -->
+      <form method="POST">
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Title</label>
+            <input class="form-control" name="title" placeholder="Enter complaint title" required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Department</label>
+           <select class="form-select" name="department" required>
+              <option value="">Select Department</option>
+
+              {% for dept in departments %}
+                <option value="{{ dept.name }}">{{ dept.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="description" rows="6" placeholder="Write details..." required></textarea>
+          </div>
+
+          <!-- ✅ CAPTCHA (ADDED) -->
+          <div class="col-md-6">
+            <label class="form-label">Captcha</label>
+            <div class="captcha-box">
+              <div class="captcha-text">
+                {{ captcha }}
+              </div>
+              <!-- refresh by reloading the page (GET), which regenerates captcha in your route -->
+              <a href="{{ url_for('register_complaint') }}" class="btn btn-soft" title="Refresh Captcha">
+                <i class="bi bi-arrow-repeat"></i>
+              </a>
+            </div>
+            <div class="small text-muted mt-1">Type the captcha shown above.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Enter Captcha</label>
+            <input class="form-control" name="captcha" placeholder="Enter captcha" required>
+          </div>
+          <!-- ✅ CAPTCHA END -->
+
+          <div class="col-12 d-flex gap-2 flex-wrap justify-content-center">
+            <button class="btn btn-soft" type="submit">
+              <i class="bi bi-send"></i> Submit
+            </button>
+            <button class="btn btn-soft" type="reset">
+              <i class="bi bi-arrow-counterclockwise"></i> Reset
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div id="footerCard" class="glass footer-card">
+        <div class="fw-semibold">
+          Designed, Developed &amp; Maintained by <strong>Uday U. Dhote &amp; Team</strong>
+        </div>
+        <div class="divider"></div>
+        <div class="footer-muted">© 2026 Online Complaint Management System</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    const topHeaderCard = document.getElementById("topHeaderCard");
+    const mainNavbar   = document.getElementById("mainNavbar");
+    const contentCard  = document.getElementById("contentCard");
+    const footerCard   = document.getElementById("footerCard");
+
+    function applyTheme(isDark){
+      if (toggleBtn) {
+        toggleBtn.innerHTML = isDark
+          ? '<i class="bi bi-sun-fill"></i>'
+          : '<i class="bi bi-moon-fill"></i>';
+      }
+      [topHeaderCard, mainNavbar, contentCard, footerCard].forEach(el => {
+        if (!el) return;
+        el.classList.toggle("glass-dark", isDark);
+      });
+    }
+
+    function toggleTheme(){
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      applyTheme(isDark);
+    }
+
+    window.addEventListener("load", () => {
+      const saved = localStorage.getItem("theme") || "light";
+      const isDark = saved === "dark";
+      document.body.classList.toggle("dark-mode", isDark);
+      applyTheme(isDark);
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

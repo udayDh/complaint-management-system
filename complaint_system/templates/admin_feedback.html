@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feedbacks</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(45,130,255,.20), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(140,90,255,.16), transparent 45%),
+        linear-gradient(135deg,#0b1220,#111c2f 55%,#0b1220);
+      color:#eaf0ff;
+    }
+
+    .glass{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(10px);
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+
+    .side{
+      position:sticky;
+      top:0;
+      height:100vh;
+      border-right:1px solid rgba(255,255,255,.10);
+    }
+
+    .nav-link{
+      color:#dbe7ff;
+      border-radius:12px;
+      padding:.65rem .85rem;
+      transition:.25s ease;
+    }
+
+    .nav-link:hover{
+      background:rgba(255,255,255,.10);
+      color:#fff;
+    }
+
+    .nav-link.active{
+      background:rgba(255,255,255,.14);
+      color:#fff;
+    }
+
+    .wrap{
+      background:rgba(15,23,42,.72);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      overflow:hidden;
+      backdrop-filter:blur(10px);
+    }
+
+    .wrap .table{
+      margin-bottom:0;
+      color:#eaf0ff !important;
+      background:transparent !important;
+      --bs-table-bg: transparent !important;
+      --bs-table-hover-bg: rgba(255,255,255,.04) !important;
+      --bs-table-border-color: rgba(255,255,255,.08) !important;
+    }
+
+    .wrap .table > :not(caption) > * > *{
+      background-color:transparent !important;
+      color:#eaf0ff !important;
+      box-shadow:none !important;
+    }
+
+    .wrap thead,
+    .wrap thead tr,
+    .wrap thead th{
+      background:rgba(255,255,255,.08) !important;
+      color:#ffffff !important;
+      border:none !important;
+      font-size:.82rem;
+      letter-spacing:.05em;
+      padding:14px 16px;
+    }
+
+    .wrap tbody td{
+      padding:14px 16px;
+      border-top:1px solid rgba(255,255,255,.06) !important;
+      vertical-align:middle;
+    }
+
+    .wrap tbody tr:hover td{
+      background:rgba(255,255,255,.04) !important;
+    }
+
+    .muted{
+      color:rgba(234,240,255,.72);
+    }
+
+    .message-text{
+      max-width:320px;
+      white-space:normal;
+      word-break:break-word;
+      line-height:1.4;
+    }
+
+    .rating-badge{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:600;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      color:#eaf0ff;
+    }
+
+    .page-title{
+      font-weight:700;
+    }
+
+    .action-cell{
+      white-space:nowrap;
+    }
+
+    .btn-sm{
+      border-radius:10px;
+      padding:.4rem .75rem;
+    }
+
+    @media (max-width: 991px){
+      .side{
+        position:static;
+        height:auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid px-3 px-md-4 py-3">
+  <div class="row g-3">
+
+    <!-- Sidebar -->
+    <div class="col-12 col-md-3 col-lg-2">
+      <div class="glass side p-3">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="rounded-circle d-flex align-items-center justify-content-center"
+               style="width:42px;height:42px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);">
+            <i class="bi bi-shield-lock fs-5"></i>
+          </div>
+          <div>
+            <div class="fw-bold">Admin Panel</div>
+            <div class="muted small">Complaint System</div>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <a class="nav-link {{ 'active' if request.path == '/admin_dashboard' else '' }}" href="/admin_dashboard">Dashboard</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_complaints' else '' }}" href="/admin_complaints">Manage Complaints</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_users' else '' }}" href="/admin_users">Manage Users</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_departments' else '' }}" href="/admin_departments">Departments</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_messages' else '' }}" href="/admin_messages">Messages</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_feedback' else '' }}" href="/admin_feedback">Feedback</a>
+          <a class="nav-link text-danger" href="/admin_logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-12 col-md-9 col-lg-10">
+      <div class="glass p-3 p-md-4">
+        <h3 class="mb-1 page-title">Feedbacks</h3>
+        <div class="muted mb-3">View and delete user feedbacks.</div>
+
+        <div class="wrap">
+          <div class="table-responsive">
+            <table class="table table-borderless table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Message</th>
+                  <th>Rating</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                {% for f in feedbacks %}
+                <tr>
+                  <td>#{{ f['id'] }}</td>
+                  <td>{{ f['name'] }}</td>
+                  <td class="message-text">{{ f['message'] }}</td>
+                  <td>
+                    <span class="rating-badge">
+                      {{ f['rating'] }}/5
+                    </span>
+                  </td>
+                  <td class="text-end action-cell">
+                    <form method="POST"
+                          action="/admin/feedback/{{ f['id'] }}/delete"
+                          onsubmit="return confirm('Delete this feedback?');">
+                      <button class="btn btn-sm btn-danger" type="submit">
+                        Delete
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                  <td colspan="5" class="text-center muted py-4">
+                    No feedback found.
+                  </td>
+                </tr>
+                {% endfor %}
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

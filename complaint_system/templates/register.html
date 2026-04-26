@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+
+body{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family: "Segoe UI", sans-serif;
+  color:#eef3ff;
+
+  background:
+    radial-gradient(circle at 10% 10%, rgba(45,130,255,0.25), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(155,89,182,0.25), transparent 45%),
+    linear-gradient(135deg,#0b1220,#111c2f);
+}
+
+/* CARD */
+.glass-card{
+  width: 500px;
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(20,24,34,0.65);
+  border:1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  box-shadow:0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  font-weight:900;
+  font-size:28px;
+}
+
+.sub{
+  text-align:center;
+  color:rgba(255,255,255,0.7);
+  font-size:14px;
+  margin-bottom:15px;
+}
+
+/* INPUT */
+.form-label{
+  margin-top:12px;
+  font-weight:600;
+}
+
+.form-control{
+  background: rgba(255,255,255,0.06) !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,0.14) !important;
+}
+
+.form-control:focus{
+  box-shadow:0 0 8px rgba(66,133,244,0.5) !important;
+}
+
+/* ICON */
+.input-group-text{
+  background: rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.14);
+  color:#fff;
+}
+
+/* BUTTON */
+.btn-register{
+  width:100%;
+  border:none;
+  border-radius:12px;
+  padding:12px;
+  margin-top:18px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#4285f4,#9b59b6);
+}
+
+/* CAPTCHA */
+.captcha-box{
+  font-weight:900;
+  letter-spacing:3px;
+  color:#00d4ff;
+  background:#111 !important;
+  text-align:center;
+}
+
+/* TEXT */
+.small-text{
+  font-size:12px;
+  color:#bbb;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glass-card">
+
+  <h2 class="title">Create Account</h2>
+  <div class="sub">Register to get started</div>
+
+  <!-- FLASH -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+
+    <!-- USERNAME -->
+    <label class="form-label">Username</label>
+    <div class="input-group">
+      <span class="input-group-text"><i class="bi bi-person"></i></span>
+      <input type="text" name="username" class="form-control" required>
+    </div>
+
+    <!-- EMAIL -->
+    <label class="form-label">Email</label>
+    <div class="input-group">
+      <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+      <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <!-- PHONE -->
+    <label class="form-label">Phone</label>
+    <div class="input-group">
+      <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+      <input type="tel" name="phone" class="form-control" required>
+    </div>
+
+    <!-- PASSWORD -->
+    <label class="form-label">Password</label>
+    <div class="input-group">
+      <span class="input-group-text"><i class="bi bi-lock"></i></span>
+      <input type="password" id="password" name="password"
+        class="form-control"
+        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$"
+        required>
+    </div>
+    <div class="small-text">8+ chars, A-Z, a-z, number, special</div>
+
+    <!-- CONFIRM -->
+    <label class="form-label">Confirm Password</label>
+    <div class="input-group">
+      <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+      <input type="password" id="confirm_password" class="form-control" required>
+    </div>
+    <div id="matchText" class="small-text"></div>
+
+    <!-- CAPTCHA -->
+    <label class="form-label">Captcha</label>
+    <div class="input-group">
+      <input type="text" value="{{ captcha }}" readonly class="form-control captcha-box">
+      <input type="text" name="captcha" class="form-control" placeholder="Enter CAPTCHA" required>
+      <a href="{{ url_for('register') }}" class="input-group-text">↻</a>
+    </div>
+    <div class="small-text">Enter in CAPITAL letters</div>
+
+    <!-- BUTTON -->
+    <button class="btn-register">Register</button>
+
+    <div class="text-center mt-3">
+      Already have account? <a href="{{ url_for('login') }}">Login</a>
+    </div>
+
+  </form>
+</div>
+
+<script>
+
+/* PASSWORD MATCH */
+let pass = document.getElementById("password");
+let confirmPass = document.getElementById("confirm_password");
+let matchText = document.getElementById("matchText");
+
+confirmPass.addEventListener("input", function(){
+  if(confirmPass.value === pass.value){
+    matchText.style.color = "lightgreen";
+    matchText.innerText = "Passwords match";
+  } else {
+    matchText.style.color = "red";
+    matchText.innerText = "Passwords do not match";
+  }
+});
+
+/* CAPTCHA CAPITAL */
+document.querySelector('input[name="captcha"]').addEventListener("input", function(){
+  this.value = this.value.toUpperCase();
+});
+
+</script>
+
+</body>
+</html>

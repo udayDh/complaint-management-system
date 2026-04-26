@@ -1,0 +1,130 @@
+/* =========================
+   THEME TOKENS (Light/Dark)
+========================= */
+:root{
+  --bg1:#f7f9ff;
+  --bg2:#eef2ff;
+  --bg3:#f7fbff;
+
+  --text:#0b1220;
+  --muted:rgba(11,18,32,0.65);
+
+  --glass: rgba(255,255,255,0.60);
+  --glassBorder: rgba(255,255,255,0.55);
+
+  --inputBg: rgba(255,255,255,0.40);
+  --inputBorder: rgba(11,18,32,0.12);
+
+  --tableHeadBg: rgba(11,18,32,0.88);
+  --tableHeadText: #fff;
+}
+
+body.theme-dark{
+  --bg1:#0b1220;
+  --bg2:#111c2f;
+  --bg3:#0c1322;
+
+  --text:#eef3ff;
+  --muted:rgba(255,255,255,0.70);
+
+  --glass: rgba(20,24,34,0.55);
+  --glassBorder: rgba(255,255,255,0.12);
+
+  --inputBg: rgba(255,255,255,0.08);
+  --inputBorder: rgba(255,255,255,0.16);
+
+  --tableHeadBg: rgba(255,255,255,0.08);
+  --tableHeadText: #fff;
+}
+
+/* =========================
+   GLOBAL BACKGROUND
+========================= */
+html, body{ height:100%; }
+
+body{
+  min-height:100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  transition: background .25s, color .25s;
+
+  background:
+    radial-gradient(circle at 10% 10%, rgba(45,130,255,0.16), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(140,90,255,0.14), transparent 48%),
+    linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+}
+
+.small-muted{ color: var(--muted); }
+
+/* =========================
+   GLASS (use .glass on cards)
+========================= */
+.glass{
+  background: var(--glass);
+  border: 1px solid var(--glassBorder);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(8,18,38,0.14);
+}
+
+/* =========================
+   FORM CONTROLS
+========================= */
+.form-control, .form-select, textarea{
+  background: var(--inputBg) !important;
+  border: 1px solid var(--inputBorder) !important;
+  color: var(--text) !important;
+  border-radius: 14px !important;
+}
+.form-control::placeholder{ color: color-mix(in srgb, var(--text) 45%, transparent) !important; }
+
+/* ✅ Fix native dropdown option colors in dark mode */
+body.theme-dark select.form-select,
+body.theme-dark select.form-control{
+  color-scheme: dark;
+}
+body.theme-dark select option{
+  background: #111827;
+  color: #ffffff;
+}
+
+/* =========================
+   TABLE
+========================= */
+.table-custom{
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: color-mix(in srgb, var(--text) 15%, transparent);
+  --bs-table-striped-bg: color-mix(in srgb, var(--text) 6%, transparent);
+  --bs-table-hover-bg: color-mix(in srgb, var(--text) 9%, transparent);
+}
+.table-custom thead th{
+  background: var(--tableHeadBg) !important;
+  color: var(--tableHeadText) !important;
+  border-color: color-mix(in srgb, var(--tableHeadText) 12%, transparent) !important;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn-soft{
+  background: color-mix(in srgb, var(--glass) 70%, transparent);
+  border: 1px solid var(--glassBorder);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.btn-soft:hover{ filter: brightness(1.05); }
+
+/* Theme toggle button */
+.theme-toggle{
+  border: 1px solid var(--glassBorder);
+  background: var(--glass);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 999px;
+  cursor:pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}

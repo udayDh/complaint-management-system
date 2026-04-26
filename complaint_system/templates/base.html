@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}OCMS{% endblock %}</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Theme -->
+   <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+  <style>
+    body{
+      font-size: 18px;
+    }
+    /* Background */
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(45,130,255,0.20), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(140,90,255,0.18), transparent 45%),
+        linear-gradient(135deg,#0b1220,#111c2f 55%,#0c1322);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color:#eef3ff;
+    }
+
+    /* Glass */
+    .glass{
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 18px;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.35);
+    }
+
+    /* Sidebar */
+    .sidebar{
+      position: sticky;
+      top: 18px;
+      height: calc(100vh - 36px);
+      padding: 16px;
+    }
+    .sidebar a{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      color: rgba(255,255,255,0.88);
+      text-decoration:none;
+      transition:.2s;
+    }
+    .sidebar a:hover{
+      background: rgba(255,255,255,0.10);
+      transform: translateY(-1px);
+    }
+    .sidebar a.active{
+      background: rgba(66,133,244,0.18);
+      border: 1px solid rgba(66,133,244,0.25);
+    }
+
+    /* Top hero */
+    .hero{
+      padding: 22px;
+      border-radius: 18px;
+    }
+    .hero img{
+      max-width: 160px;
+      height:auto;
+    }
+
+    /* Content wrapper */
+    .content{
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    /* Inputs */
+    .form-control, .form-select, textarea{
+      background: rgba(255,255,255,0.08) !important;
+      border: 1px solid rgba(255,255,255,0.18) !important;
+      color:#fff !important;
+      border-radius: 14px !important;
+    }
+    .form-control::placeholder{ color: rgba(255,255,255,0.55) !important; }
+
+    /* Buttons */
+    .btn-soft{
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      color:#fff;
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    .btn-soft:hover{ background: rgba(255,255,255,0.16); }
+
+    /* Footer */
+    .footer{
+      margin-top: 18px;
+      padding: 14px;
+      text-align:center;
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+    }
+    /* ✅ Fix dropdown list colors in Dark UI */
+body.dark-mode select.form-select,
+body.dark-mode select.form-control {
+  color-scheme: dark;                 /* helps native dropdown render dark */
+  background: rgba(255,255,255,0.08) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+}
+
+/* ✅ Style the dropdown options */
+body.dark-mode select option {
+  background: #111827;   /* dark background */
+  color: #ffffff;        /* white text */
+}
+
+/* Optional: hover/selected better visibility (works in many browsers) */
+body.dark-mode select option:checked,
+body.dark-mode select option:hover {
+  background: #1f2a44;
+  color: #ffffff;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="container-fluid px-3 px-lg-4 py-3">
+
+    <div class="row g-3">
+
+      <!-- SIDEBAR -->
+      <div class="col-12 col-lg-2">
+        <div class="glass sidebar">
+          <div class="fw-bold mb-2">Menu</div>
+
+          <a href="{{ url_for('dashboard') }}"><i class="bi bi-grid"></i> Dashboard</a>
+          <a href="{{ url_for('register_complaint') }}"><i class="bi bi-plus-circle"></i> Register</a>
+          <a href="{{ url_for('track_complaint') }}"><i class="bi bi-search"></i> Track</a>
+          <a href="{{ url_for('contact_us') }}"><i class="bi bi-envelope"></i> Contact</a>
+          <a href="{{ url_for('about_us') }}"><i class="bi bi-info-circle"></i> About</a>
+          <a href="{{ url_for('logout') }}" class="text-danger"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+      </div>
+
+      <!-- MAIN -->
+      <div class="col-12 col-lg-10">
+
+        <!-- HERO TOP HEADER -->
+        <div class="glass hero d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" class="rounded-circle" alt="Logo" >
+            <div>
+              <div class="h4 fw-bold mb-1">Online Complaint Management System</div>
+              <div class="text-white-50">
+                Welcome, <b>{{ session.get('username') }}</b> 👋
+              </div>
+            </div>
+          </div>
+          <button id="themeToggleBtn" class="theme-toggle" onclick="toggleTheme()" type="button btn-soft">
+            <i class="bi bi-moon-fill"></i>
+            </button>
+
+
+          {% block top_actions %}{% endblock %}
+        </div>
+
+        <!-- PAGE CONTENT -->
+        <div class="glass content mt-3">
+          {% block content %}{% endblock %}
+        </div>
+
+        <!-- FOOTER -->
+        <div class="glass footer">
+          Designed, Developed & Maintained by <b>Uday U. Dhote & Team</b> • © 2026 OCMS
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

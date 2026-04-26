@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Track Complaint</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    html, body { height: 100%; }
+
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(45,130,255,0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(140,90,255,0.14), transparent 48%),
+        linear-gradient(135deg,#f7f9ff,#eef2ff 55%,#f7fbff);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color:#0b1220;
+      transition: background .25s, color .25s;
+    }
+
+    body.dark-mode{
+      color:#eef3ff;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(45,130,255,0.23), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(140,90,255,0.22), transparent 45%),
+        linear-gradient(135deg,#0b1220,#111c2f 55%,#0c1322);
+    }
+
+    .glass{
+      background: rgba(255,255,255,0.58);
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(8, 18, 38, 0.14);
+    }
+    .glass-dark{
+      background: rgba(20, 24, 34, 0.52);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.38);
+    }
+
+    .top-header{ margin-top: 12px; }
+    .top-header .inner{ padding: 14px 16px; }
+    .brand-title{ font-weight: 900; letter-spacing:.2px; margin:0; font-size:18px; }
+    .brand-sub{ font-size: 13px; color: rgba(11,18,32,0.65); }
+    body.dark-mode .brand-sub{ color: rgba(255,255,255,0.7); }
+
+    .logo{
+      height: 78px; width: 78px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.55);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.10);
+    }
+    body.dark-mode .logo{ border-color: rgba(255,255,255,0.18); }
+
+    .navbar-wrap{ margin-top: 12px; }
+    .navbar-glass{ padding: 10px 12px; border-radius: 18px; }
+    .navbar-nav{
+      display:flex; flex-direction:row; gap: 8px;
+      align-items:center; white-space:nowrap;
+      flex-wrap: wrap; justify-content:flex-end;
+    }
+    .nav-link{
+      font-size: 14px;
+      padding: 9px 12px !important;
+      border-radius: 14px;
+      transition: background .18s ease, transform .18s ease;
+      color: rgba(11,18,32,0.88) !important;
+      text-decoration: none;
+    }
+    .nav-link:hover{ background: rgba(255,255,255,0.55); transform: translateY(-1px); }
+    body.dark-mode .nav-link{ color: rgba(255,255,255,0.88) !important; }
+    body.dark-mode .nav-link:hover{ background: rgba(255,255,255,0.08); }
+
+    .nav-link.logout{
+      background: rgba(255, 59, 92, 0.12);
+      border: 1px solid rgba(255, 59, 92, 0.20);
+      color: #b4001e !important;
+    }
+    .nav-link.logout:hover{ background: rgba(255, 59, 92, 0.16); }
+    body.dark-mode .nav-link.logout{
+      color:#ffd2dc !important;
+      background: rgba(255, 59, 92, 0.14);
+      border-color: rgba(255, 59, 92, 0.22);
+    }
+
+    .theme-toggle{
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.65);
+      color: #0b1220;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+    body.dark-mode .theme-toggle{
+      background: rgba(20, 24, 34, 0.62);
+      border-color: rgba(255,255,255,0.12);
+      color:#fff;
+      box-shadow: 0 14px 38px rgba(0,0,0,0.35);
+    }
+
+    /* Content card spacing */
+    .content-card{ padding: 18px; margin: 18px 0 24px; }
+
+    /* Form inputs */
+    .form-control, .form-select, textarea{
+      background: rgba(255,255,255,0.35) !important;
+      border: 1px solid rgba(255,255,255,0.55) !important;
+      border-radius: 14px !important;
+    }
+    body.dark-mode .form-control,
+    body.dark-mode .form-select,
+    body.dark-mode textarea{
+      background: rgba(255,255,255,0.08) !important;
+      border-color: rgba(255,255,255,0.14) !important;
+      color:#fff !important;
+    }
+    body.dark-mode .form-control::placeholder,
+    body.dark-mode textarea::placeholder{
+      color: rgba(255,255,255,0.55) !important;
+    }
+
+    /* Buttons */
+    .btn-soft{
+      background: rgba(255,255,255,0.35);
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 14px;
+    }
+    body.dark-mode .btn-soft{
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.14);
+      color:#fff;
+    }
+
+    /* ✅✅ FIXED TABLE (NO WHITE BODY + GLASS IN LIGHT/DARK) */
+    .table-wrap{
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    body.dark-mode .table-wrap{
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.14);
+    }
+
+    .table{
+      margin: 0;
+      background: transparent !important;
+    }
+    .table tbody{
+      background: transparent !important;
+    }
+    .table tbody tr,
+    .table tbody td{
+      background: transparent !important;
+    }
+
+    .table thead th{
+      background: rgba(15, 23, 42, 0.90) !important;
+      color: #fff !important;
+      border: none !important;
+      font-weight: 800;
+      padding: 14px 14px !important;
+      white-space: nowrap;
+    }
+    body.dark-mode .table thead th{
+      background: rgba(255,255,255,0.08) !important;
+      color:#fff !important;
+    }
+
+    .table tbody td{
+      padding: 14px 14px !important;
+      vertical-align: middle;
+      white-space: nowrap;
+      border-top: 1px solid rgba(255,255,255,0.12) !important;
+    }
+    body.dark-mode .table tbody td{
+      border-top-color: rgba(255,255,255,0.10) !important;
+      color:#fff !important;
+    }
+
+    .table tbody tr:hover{
+      background: rgba(255,255,255,0.10) !important;
+    }
+    body.dark-mode .table tbody tr:hover{
+      background: rgba(255,255,255,0.06) !important;
+    }
+
+    .badge-status{
+      padding: .45rem .75rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .85rem;
+    }
+
+    .icon-btn{
+      width: 38px; height: 38px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.35);
+      text-decoration:none;
+      color: rgba(11,18,32,0.9);
+      transition: .15s ease;
+    }
+    .icon-btn:hover{ transform: translateY(-1px); }
+    body.dark-mode .icon-btn{
+      border-color: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08);
+      color:#fff;
+    }
+    .icon-btn.danger{
+      border-color: rgba(255, 59, 92, 0.35);
+      color: #b4001e;
+    }
+    body.dark-mode .icon-btn.danger{ color:#ffd2dc; }
+
+    .site-footer{ padding: 18px 0 22px; }
+    .footer-card{ padding: 14px 16px; text-align:center; }
+    .footer-muted{ font-size: 13px; color: rgba(11,18,32,0.65); }
+    body.dark-mode .footer-muted{ color: rgba(255,255,255,0.65); }
+    .divider{ height:1px; background: rgba(11,18,32,0.08); margin: 10px auto; width: min(420px, 92%); }
+    body.dark-mode .divider{ background: rgba(255,255,255,0.10); }
+
+    .text-muted { color: rgba(11,18,32,0.65) !important; }
+    body.dark-mode .text-muted { color: rgba(255,255,255,0.65) !important; }
+    
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="top-header">
+    <div class="container">
+      <div id="topHeaderCard" class="glass">
+        <div class="inner d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div class="d-flex align-items-center">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" alt="Logo" class="logo">
+            <div class="ms-3">
+              <h5 class="brand-title">Online Complaint Management System</h5>
+              <div class="brand-sub">
+                Welcome, <strong>{{ session.get('username') }}</strong> 👋
+              </div>
+            </div>
+          </div>
+
+          <button onclick="toggleTheme()" class="theme-toggle" id="themeToggle" title="Toggle theme">
+            <i class="bi bi-moon-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrap">
+    <div class="container">
+      <nav id="mainNavbar" class="glass navbar-glass">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}"><i class="bi bi-grid"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link logout" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container py-4">
+
+    <!-- Track card -->
+    <div id="contentCard" class="glass content-card">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+          <h4 class="fw-bold mb-1"><i class="bi bi-search"></i> Track Complaint</h4>
+          <div class="small text-muted">Enter complaint number to check status and take actions.</div>
+        </div>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-soft">
+          <i class="bi bi-arrow-left"></i> Back
+        </a>
+      </div>
+
+      <!-- Search Form -->
+      <form method="POST" class="row g-3 align-items-end">
+        <div class="col-lg-8">
+          <label class="form-label fw-semibold">Complaint Number</label>
+          <input class="form-control"
+                 name="complaint_no"
+                 placeholder="Example: CMP00003"
+                 value="{{ complaint_no }}"
+                 required>
+        </div>
+        <div class="col-lg-4 d-grid">
+          <button class="btn btn-soft" type="submit">
+            <i class="bi bi-search"></i> Track
+          </button>
+        </div>
+      </form>
+
+      <!-- Result Box (✅ uses backend variable: found) -->
+      {% if found %}
+      <div class="mt-4 glass p-3" id="resultCard" style="border-radius:16px;">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="small text-muted">Complaint No</div>
+            <div class="fw-bold">{{ found['complaint_no'] }}</div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="small text-muted">Department</div>
+            <div class="fw-bold">{{ found['department'] }}</div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="small text-muted">Status</div>
+            <span class="badge badge-status
+              {% if found['status']|lower == 'resolved' %} text-bg-success
+              {% elif found['status']|lower == 'pending' %} text-bg-warning
+              {% else %} text-bg-secondary {% endif %}">
+              {{ found['status'] }}
+            </span>
+          </div>
+
+          <div class="col-12">
+            <div class="small text-muted">Title</div>
+            <div class="fw-bold">{{ found['title'] }}</div>
+          </div>
+
+          <div class="col-12">
+            <div class="small text-muted">Description</div>
+            <div class="fw-semibold" style="white-space: pre-wrap;">{{ found['description'] }}</div>
+          </div>
+
+          {% if found['admin_remark'] %}
+          <div class="col-12">
+            <div class="small text-muted">Admin Remark</div>
+            <div class="fw-bold">{{ found['admin_remark'] }}</div>
+          </div>
+          {% endif %}
+
+          {% if found['resolved_at'] %}
+          <div class="col-12">
+            <div class="small text-muted">Resolved At</div>
+            <div class="fw-semibold">{{ found['resolved_at'] }}</div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {% elif complaint_no %}
+      <div class="mt-4 alert alert-danger mb-0">
+        Complaint not found. Please check the complaint number.
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Recent complaints (✅ uses backend variable: recent) -->
+    <div id="recentCard" class="glass content-card">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-clock-history"></i> Recent Complaints</h5>
+        <a href="{{ url_for('register_complaint') }}" class="btn btn-soft">
+          <i class="bi bi-plus-circle"></i> New Complaint
+        </a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table table-hover align-middle mb-0 table-borderless">
+          <thead>
+            <tr>
+              <th style="width:60px;">#</th>
+              <th>Complaint No</th>
+              <th>Title</th>
+              <th>Department</th>
+              <th>Status</th>
+              <th class="text-center" style="width:190px;">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for c in recent %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td class="fw-bold">{{ c['complaint_no'] }}</td>
+              <td>{{ c['title'] }}</td>
+              <td>{{ c['department'] }}</td>
+              <td>
+                <span class="badge badge-status
+                  {% if c['status']|lower == 'resolved' %} text-bg-success
+                  {% elif c['status']|lower == 'pending' %} text-bg-warning
+                  {% else %} text-bg-secondary {% endif %}">
+                  {{ c['status'] }}
+                </span>
+              </td>
+              <td class="text-center">
+                <div class="d-inline-flex gap-2">
+                  <a class="icon-btn" href="{{ url_for('view_complaint', complaint_id=c['id']) }}" title="View">
+                    <i class="bi bi-eye"></i>
+                  </a>
+
+                  <!-- ✅ Works with your PRG route (query string) -->
+                  <a class="icon-btn" href="{{ url_for('track_complaint', complaint_no=c['complaint_no']) }}" title="Track">
+                    <i class="bi bi-search"></i>
+                  </a>
+
+                  <a class="icon-btn danger"
+                     href="{{ url_for('delete_complaint', complaint_id=c['id']) }}"
+                     onclick="return confirm('Delete this complaint?');"
+                     title="Delete">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% else %}
+            <tr>
+              <td colspan="6" class="text-center py-5">
+                <div class="fw-bold">No complaints found</div>
+                <div class="text-muted small">Register a complaint to see it here.</div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div id="footerCard" class="glass footer-card">
+        <div class="fw-semibold">
+          Designed, Developed &amp; Maintained by <strong>Uday U. Dhote &amp; Team</strong>
+        </div>
+        <div class="divider"></div>
+        <div class="footer-muted">© 2026 Online Complaint Management System</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    const topHeaderCard = document.getElementById("topHeaderCard");
+    const mainNavbar   = document.getElementById("mainNavbar");
+    const contentCard  = document.getElementById("contentCard");
+    const recentCard   = document.getElementById("recentCard");
+    const footerCard   = document.getElementById("footerCard");
+
+    function applyTheme(isDark){
+      if (toggleBtn) {
+        toggleBtn.innerHTML = isDark
+          ? '<i class="bi bi-sun-fill"></i>'
+          : '<i class="bi bi-moon-fill"></i>';
+      }
+      [topHeaderCard, mainNavbar, contentCard, recentCard, footerCard].forEach(el => {
+        if (!el) return;
+        el.classList.toggle("glass-dark", isDark);
+      });
+    }
+
+    function toggleTheme(){
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      applyTheme(isDark);
+    }
+
+    window.addEventListener("load", () => {
+      const saved = localStorage.getItem("theme") || "light";
+      const isDark = saved === "dark";
+      document.body.classList.toggle("dark-mode", isDark);
+      applyTheme(isDark);
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

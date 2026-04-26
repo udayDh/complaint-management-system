@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage Users</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(45,130,255,.20), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(140,90,255,.16), transparent 45%),
+        linear-gradient(135deg,#0b1220,#111c2f 55%,#0b1220);
+      color:#eaf0ff;
+    }
+
+    .glass{
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    .side{
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      border-right: 1px solid rgba(255,255,255,.10);
+    }
+
+    .nav-link{
+      color:#dbe7ff;
+      border-radius: 12px;
+      padding:.65rem .85rem;
+      transition:.25s ease;
+    }
+
+    .nav-link:hover{
+      background: rgba(255,255,255,.10);
+      color:#fff;
+    }
+
+    .nav-link.active{
+      background: rgba(255,255,255,.14);
+      color:#fff;
+    }
+
+    .btn-soft{
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      color:#eaf0ff;
+    }
+
+    .btn-soft:hover{
+      background: rgba(255,255,255,.16);
+      color:#fff;
+      border-color: rgba(255,255,255,.22);
+    }
+
+    .form-control{
+      background: rgba(255,255,255,.08) !important;
+      border: 1px solid rgba(255,255,255,.14) !important;
+      color:#eaf0ff !important;
+      border-radius: 12px;
+      box-shadow:none !important;
+    }
+
+    .form-control::placeholder{
+      color: rgba(234,240,255,.55);
+    }
+
+    .form-control:focus{
+      border-color: rgba(110,168,254,.55) !important;
+      box-shadow: 0 0 0 .2rem rgba(110,168,254,.15) !important;
+      background: rgba(255,255,255,.10) !important;
+      color:#fff !important;
+    }
+
+    .wrap{
+      background: rgba(15,23,42,.72);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .table-responsive{
+      margin:0;
+    }
+
+    .wrap .table{
+      margin-bottom:0;
+      color:#eaf0ff !important;
+      background: transparent !important;
+      --bs-table-bg: transparent !important;
+      --bs-table-striped-bg: transparent !important;
+      --bs-table-hover-bg: rgba(255,255,255,.04) !important;
+      --bs-table-border-color: rgba(255,255,255,.08) !important;
+    }
+
+    .wrap .table > :not(caption) > * > *{
+      background-color: transparent !important;
+      color:#eaf0ff !important;
+      box-shadow:none !important;
+    }
+
+    .wrap thead,
+    .wrap thead tr,
+    .wrap thead th{
+      background: rgba(255,255,255,.08) !important;
+      color:#ffffff !important;
+      border:none !important;
+      font-size:.82rem;
+      letter-spacing:.05em;
+      padding:14px 16px;
+    }
+
+    .wrap tbody td{
+      padding:14px 16px;
+      border-top:1px solid rgba(255,255,255,.06) !important;
+      vertical-align: middle;
+    }
+
+    .wrap tbody tr:hover td{
+      background: rgba(255,255,255,.04) !important;
+    }
+
+    .muted{
+      color: rgba(234,240,255,.72);
+    }
+
+    .status-badge{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      font-size:.78rem;
+      font-weight:600;
+      border:1px solid transparent;
+    }
+
+    .status-active{
+      background: rgba(34,197,94,.14);
+      color:#4ade80;
+      border-color: rgba(34,197,94,.25);
+    }
+
+    .status-blocked{
+      background: rgba(239,68,68,.14);
+      color:#f87171;
+      border-color: rgba(239,68,68,.25);
+    }
+
+    .action-group{
+      display:flex;
+      gap:8px;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+
+    .btn-sm{
+      border-radius: 10px;
+      padding:.4rem .75rem;
+    }
+
+    .page-title{
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+
+    @media (max-width: 991px){
+      .side{
+        position: static;
+        height: auto;
+      }
+
+      .action-group{
+        justify-content:flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container-fluid px-3 px-md-4 py-3">
+  <div class="row g-3">
+
+    <!-- SIDEBAR -->
+    <div class="col-12 col-md-3 col-lg-2">
+      <div class="glass side p-3">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <div class="rounded-circle d-flex align-items-center justify-content-center"
+               style="width:42px;height:42px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);">
+            <i class="bi bi-shield-lock fs-5"></i>
+          </div>
+          <div>
+            <div class="fw-bold">Admin Panel</div>
+            <div class="muted small">Complaint System</div>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <a class="nav-link {{ 'active' if request.path == '/admin_dashboard' else '' }}" href="/admin_dashboard">Dashboard</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_complaints' else '' }}" href="/admin_complaints">Manage Complaints</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_users' else '' }}" href="/admin_users">Manage Users</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_departments' else '' }}" href="/admin_departments">Departments</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_messages' else '' }}" href="/admin_messages">Messages</a>
+          <a class="nav-link {{ 'active' if request.path == '/admin_feedback' else '' }}" href="/admin_feedback">Feedback</a>
+          <a class="nav-link text-danger" href="/admin_logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="col-12 col-md-9 col-lg-10">
+      <div class="glass p-3 p-md-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+          <div>
+            <h3 class="mb-1 page-title"><i class="bi bi-people me-2"></i>Manage Users</h3>
+            <div class="muted">Search users and block/unblock or delete.</div>
+          </div>
+        </div>
+
+        <!-- SEARCH -->
+        <form class="row g-2 mb-3" method="GET" action="/admin_users">
+          <div class="col-12 col-md-8">
+            <input class="form-control" name="q" value="{{ q or '' }}" placeholder="Search by username / email / phone...">
+          </div>
+          <div class="col-12 col-md-4 d-grid">
+            <button class="btn btn-soft">
+              <i class="bi bi-search me-1"></i>Search
+            </button>
+          </div>
+          
+          <div class="col-12 d-flex justify-content-end">
+            <a class="btn btn-soft btn-sm" href="/admin_users">
+              <i class="bi bi-x-circle me-1"></i>Clear Filters
+            </a>
+          </div>
+        </form>
+
+        <!-- TABLE -->
+        <div class="wrap">
+          <div class="table-responsive">
+            <table class="table table-borderless table-hover align-middle mb-0">
+              <thead>
+                <tr class="text-uppercase small">
+                  <th>ID</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                {% for u in users %}
+                <tr>
+                  <td>#{{ u['id'] }}</td>
+                  <td class="fw-semibold">{{ u['username'] }}</td>
+                  <td>{{ u['email'] }}</td>
+                  <td>{{ u['phone'] }}</td>
+
+                  <td>
+                    {% if u['is_blocked'] == 1 %}
+                      <span class="status-badge status-blocked">Blocked</span>
+                    {% else %}
+                      <span class="status-badge status-active">Active</span>
+                    {% endif %}
+                  </td>
+
+                  <td class="text-end">
+                    <div class="action-group">
+                      {% if u['is_blocked'] == 1 %}
+                        <form action="/admin/users/{{ u['id'] }}/toggle_block" method="POST" class="d-inline">
+                          <button class="btn btn-sm btn-success" type="submit">
+                            <i class="bi bi-unlock me-1"></i>Unblock
+                          </button>
+                        </form>
+                      {% else %}
+                        <form action="/admin/users/{{ u['id'] }}/toggle_block" method="POST" class="d-inline">
+                          <button class="btn btn-sm btn-warning" type="submit">
+                            <i class="bi bi-slash-circle me-1"></i>Block
+                          </button>
+                        </form>
+                      {% endif %}
+
+                      <form action="/admin/users/{{ u['id'] }}/delete"
+                            method="POST"
+                            class="d-inline"
+                            onsubmit="return confirm('Delete user {{ u['username'] }}?');">
+                        <button class="btn btn-sm btn-danger" type="submit">
+                          <i class="bi bi-trash me-1"></i>Delete
+                        </button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td colspan="6" class="text-center muted py-4">No users found.</td>
+                </tr>
+                {% endfor %}
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Complaint</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(45,130,255,0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(140,90,255,0.14), transparent 48%),
+        linear-gradient(135deg,#f7f9ff,#eef2ff 55%,#f7fbff);
+      font-family: "Segoe UI", sans-serif;
+      transition: .3s;
+    }
+
+    body.dark-mode{
+      background:
+        radial-gradient(circle at 10% 10%, rgba(45,130,255,0.23), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(140,90,255,0.22), transparent 45%),
+        linear-gradient(135deg,#0b1220,#111c2f 55%,#0c1322);
+      color:#fff;
+    }
+
+    .glass{
+      background: rgba(255,255,255,0.55);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      border:1px solid rgba(255,255,255,0.6);
+      box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    body.dark-mode .glass{
+      background: rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.15);
+    }
+
+    .form-control{
+      background: rgba(255,255,255,0.35);
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,0.5);
+    }
+
+    body.dark-mode .form-control{
+      background: rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.2);
+      color:#fff;
+    }
+
+    .btn-soft{
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-weight:600;
+    }
+
+    .theme-toggle{
+      border:none;
+      background:rgba(255,255,255,0.6);
+      border-radius:50%;
+      padding:10px 12px;
+      cursor:pointer;
+    }
+
+    body.dark-mode .theme-toggle{
+      background:rgba(255,255,255,0.15);
+      color:#fff;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container py-4">
+
+  <!-- Top Bar -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold">
+      <i class="bi bi-pencil-square"></i> Edit Complaint
+    </h4>
+
+    <div>
+      <a href="{{ url_for('track_complaint') }}" class="btn btn-secondary btn-soft me-2">
+        <i class="bi bi-arrow-left"></i> Back
+      </a>
+
+      <button onclick="toggleTheme()" class="theme-toggle">
+        <i class="bi bi-moon-fill"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Glass Card -->
+  <div class="glass p-4">
+
+    <form method="POST">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Title</label>
+        <input type="text" name="title" class="form-control"
+               value="{{ complaint['title'] }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Department</label>
+        <input type="text" name="department" class="form-control"
+               value="{{ complaint['department'] }}" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Description</label>
+        <textarea name="description" rows="5"
+                  class="form-control"
+                  required>{{ complaint['description'] }}</textarea>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-warning btn-soft me-2">
+          <i class="bi bi-check-circle"></i> Update
+        </button>
+
+        <a href="{{ url_for('track_complaint') }}" class="btn btn-outline-secondary btn-soft">
+          Cancel
+        </a>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("dark-mode");
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

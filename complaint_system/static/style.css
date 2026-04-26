@@ -1,0 +1,168 @@
+/* ===============================
+   GLOBAL
+================================ */
+body {
+    background-color: #f5f7fa;
+    color: #000;
+    font-size: 18px;   /* ✅ ADD THIS LINE */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===============================
+   HEADER
+================================ */
+.top-header {
+    background-color: #ffffff;
+    border-bottom: 2px solid #ddd;
+    padding: 10px 0;
+}
+
+.logo {
+    height: 60px;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+.navbar-dark .nav-link {
+    color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.navbar-dark .nav-link:hover {
+    background-color: #333;
+    border-radius: 5px;
+}
+
+
+/* ===============================
+   CARDS & TABLES
+================================ */
+.card {
+    border-radius: 8px;
+}
+
+.table {
+    background-color: #ffffff;
+}
+
+/* ===============================
+   DARK MODE
+================================ */
+.dark-mode {
+    background-color: #121212 !important;
+    color: #ffffff !important;
+}
+
+/* Containers */
+.dark-mode .container,
+.dark-mode .card,
+.dark-mode .table,
+.dark-mode .modal-content {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+}
+
+/* Header & Navbar */
+.dark-mode .navbar,
+.dark-mode .top-header {
+    background-color: #000000 !important;
+}
+
+/* Welcome bar */
+.dark-mode .welcome-bar {
+    background-color: #0a58ca !important;
+    color: #ffffff !important;
+}
+
+/* Navbar links */
+.dark-mode .nav-link {
+    color: #ffffff !important;
+}
+
+.dark-mode .nav-link:hover {
+    background-color: #333 !important;
+    color: #0d6efd !important;
+}
+
+/* Tables */
+.dark-mode table,
+.dark-mode th,
+.dark-mode td {
+    color: #ffffff !important;
+    border-color: #444;
+}
+
+/* Forms */
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+    background-color: #2b2b2b !important;
+    color: #ffffff !important;
+    border: 1px solid #555;
+}
+
+/* Buttons */
+.dark-mode .btn-outline-light {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+.dashboard-wrapper {
+    min-height: 100vh;
+}
+
+/* Bottom Center Count Section */
+.count-bottom-wrapper {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+/* Optional styling */
+.count-card {
+    min-width: 180px;
+    border-radius: 14px;
+}
+/* Remove browser default margin */
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Full width footer bar */
+.full-width-footer {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    background-color: #2f343a;
+    color: #ffffff;
+    text-align: center;
+    padding: 12px 10px;
+    font-size: 14px;
+}
+/* ✅ FIX INPUT CLICK (FOCUS STATE) */
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #eef3ff !important;
+  border-color: rgba(66,133,244,0.8) !important;
+  box-shadow: 0 0 0 2px rgba(66,133,244,0.25) !important;
+}
+
+/* ✅ REMOVE WHITE AUTOFILL (Chrome fix) */
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px rgba(20,24,34,0.9) inset !important;
+  -webkit-text-fill-color: #eef3ff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #4dabf7 !important;
+  box-shadow: 0 0 10px rgba(77,171,247,0.4);
+}
+.form-control {
+  background: rgba(255,255,255,0.06) !important;
+  color: #eef3ff !important;
+}

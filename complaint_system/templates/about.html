@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    html, body { height: 100%; }
+
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(45,130,255,0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(140,90,255,0.14), transparent 48%),
+        linear-gradient(135deg,#f7f9ff,#eef2ff 55%,#f7fbff);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color:#0b1220;
+      transition: background .25s, color .25s;
+    }
+
+    body.dark-mode{
+      color:#eef3ff;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(45,130,255,0.23), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(140,90,255,0.22), transparent 45%),
+        linear-gradient(135deg,#0b1220,#111c2f 55%,#0c1322);
+    }
+
+    /* Glass */
+    .glass{
+      background: rgba(255,255,255,0.58);
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(8, 18, 38, 0.14);
+    }
+    .glass-dark{
+      background: rgba(20, 24, 34, 0.52);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.38);
+    }
+
+    /* Header */
+    .top-header{ margin-top: 12px; }
+    .top-header .inner{ padding: 14px 16px; }
+    .brand-title{ font-weight: 900; letter-spacing:.2px; margin:0; font-size:18px; }
+    .brand-sub{ font-size: 13px; color: rgba(11,18,32,0.65); }
+    body.dark-mode .brand-sub{ color: rgba(255,255,255,0.7); }
+
+    .logo{
+      height: 78px; width: 78px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.55);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.10);
+    }
+    body.dark-mode .logo{ border-color: rgba(255,255,255,0.18); }
+
+    /* Navbar */
+    .navbar-wrap{ margin-top: 12px; }
+    .navbar-glass{ padding: 10px 12px; border-radius: 18px; }
+    .navbar-nav{
+      display:flex; flex-direction:row; gap: 8px;
+      align-items:center; white-space:nowrap;
+      flex-wrap: wrap; justify-content:flex-end;
+    }
+    .nav-link{
+      font-size: 14px;
+      padding: 9px 12px !important;
+      border-radius: 14px;
+      transition: background .18s ease, transform .18s ease;
+      color: rgba(11,18,32,0.88) !important;
+      text-decoration: none;
+    }
+    .nav-link:hover{ background: rgba(255,255,255,0.55); transform: translateY(-1px); }
+    body.dark-mode .nav-link{ color: rgba(255,255,255,0.88) !important; }
+    body.dark-mode .nav-link:hover{ background: rgba(255,255,255,0.08); }
+
+    .nav-link.logout{
+      background: rgba(255, 59, 92, 0.12);
+      border: 1px solid rgba(255, 59, 92, 0.20);
+      color: #b4001e !important;
+    }
+    body.dark-mode .nav-link.logout{
+      color:#ffd2dc !important;
+      background: rgba(255, 59, 92, 0.14);
+      border-color: rgba(255, 59, 92, 0.22);
+    }
+
+    /* Theme toggle */
+    .theme-toggle{
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.65);
+      color: #0b1220;
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+    body.dark-mode .theme-toggle{
+      background: rgba(20, 24, 34, 0.62);
+      border-color: rgba(255,255,255,0.12);
+      color:#fff;
+      box-shadow: 0 14px 38px rgba(0,0,0,0.35);
+    }
+
+    /* Page header inside card */
+    .page-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:12px;
+      padding: 8px 2px 14px;
+      border-bottom: 1px solid rgba(11,18,32,0.08);
+      margin-bottom: 16px;
+    }
+    body.dark-mode .page-head{ border-color: rgba(255,255,255,0.10); }
+
+    .page-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:0;
+      font-weight: 900;
+    }
+    .title-icon{
+      width: 44px; height: 44px;
+      display:grid; place-items:center;
+      border-radius: 14px;
+      background: rgba(66,133,244,0.14);
+      border: 1px solid rgba(66,133,244,0.20);
+      font-size: 20px;
+    }
+    body.dark-mode .title-icon{
+      background: rgba(66,133,244,0.12);
+      border-color: rgba(66,133,244,0.22);
+    }
+
+    /* Sections */
+    .section-card{ padding: 16px; }
+    .section-title{
+      font-weight: 900;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    .muted-note{ color: rgba(11,18,32,0.65); }
+    body.dark-mode .muted-note{ color: rgba(255,255,255,0.70); }
+
+    /* Team */
+    .member{
+      text-align:center;
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.38);
+    }
+    body.dark-mode .member{
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.14);
+    }
+    .member img{
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.65);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+      margin-bottom: 10px;
+    }
+    body.dark-mode .member img{ border-color: rgba(255,255,255,0.18); }
+
+    .member .name{ font-weight: 900; margin-bottom: 4px; font-size: 15px; }
+    .member .role{ font-size: 13px; font-weight: 600; }
+    .tag{
+      display:inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(66,133,244,0.12);
+      border: 1px solid rgba(66,133,244,0.18);
+      font-weight: 800;
+    }
+    body.dark-mode .tag{
+      background: rgba(66,133,244,0.10);
+      border-color: rgba(66,133,244,0.20);
+    }
+
+    /* Buttons */
+    .btn-soft{
+      background: rgba(255,255,255,0.35);
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 14px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+    body.dark-mode .btn-soft{
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.14);
+      color:#fff;
+    }
+
+    .btn-primary-soft{
+      border:0;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 800;
+      color:#fff;
+      width:100%;
+      background: linear-gradient(90deg, rgba(66,133,244,0.95), rgba(155,89,182,0.95));
+      box-shadow: 0 14px 30px rgba(66,133,244,0.18);
+    }
+    .btn-primary-soft:hover{ filter: brightness(1.05); }
+
+    /* Footer */
+    .site-footer{ padding: 18px 0 22px; }
+    .footer-card{ padding: 14px 16px; text-align:center; }
+    .footer-muted{ font-size: 13px; color: rgba(11,18,32,0.65); }
+    body.dark-mode .footer-muted{ color: rgba(255,255,255,0.65); }
+    .divider{ height:1px; background: rgba(11,18,32,0.08); margin: 10px auto; width: min(420px, 92%); }
+    body.dark-mode .divider{ background: rgba(255,255,255,0.10); }
+    /* =========================
+   DARK MODE FIX (About Page)
+   ========================= */
+
+    /* make ANY .glass used inside page look correct in dark mode */
+    body.dark-mode .glass{
+      background: rgba(20, 24, 34, 0.58) !important;
+      border-color: rgba(255,255,255,0.12) !important;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.45) !important;
+    }
+
+    /* content card spacing + readable */
+    body.dark-mode #contentCard{
+      background: rgba(20, 24, 34, 0.55) !important;
+    }
+
+    /* Section cards (Our Platform, Our Team, etc) should NOT become grey */
+    body.dark-mode .section-card{
+      background: rgba(255,255,255,0.06) !important;
+      border: 1px solid rgba(255,255,255,0.12) !important;
+    }
+
+    /* Team member cards */
+    body.dark-mode .member{
+      background: rgba(255,255,255,0.06) !important;
+      border-color: rgba(255,255,255,0.12) !important;
+    }
+
+    /* Right panel blocks (Developer/Version/etc) */
+    body.dark-mode .section-card .glass{
+      background: rgba(255,255,255,0.06) !important;
+      border-color: rgba(255,255,255,0.12) !important;
+    }
+
+    /* Fix muted text becoming too dull */
+    body.dark-mode .muted-note{
+      color: rgba(255,255,255,0.78) !important;
+    }
+
+    /* Improve headings + normal paragraph readability */
+    body.dark-mode p,
+    body.dark-mode li{
+      color: rgba(255,255,255,0.88) !important;
+    }
+
+    /* Fix Key Features list spacing readability */
+    body.dark-mode .section-card p{
+      line-height: 1.65;
+    }
+
+    /* Make icons not fade into background */
+    body.dark-mode .title-icon{
+      background: rgba(66,133,244,0.16) !important;
+      border-color: rgba(66,133,244,0.26) !important;
+    }
+
+    /* Button on right panel looks better */
+    body.dark-mode .btn-primary-soft{
+      box-shadow: 0 16px 35px rgba(66,133,244,0.25) !important;
+    }
+    
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="top-header">
+    <div class="container">
+      <div id="topHeaderCard" class="glass">
+        <div class="inner d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div class="d-flex align-items-center">
+            <img src="{{ url_for('static', filename='image/logo.png') }}" alt="Logo" class="logo">
+            <div class="ms-3">
+              <h5 class="brand-title">Online Complaint Management System</h5>
+              <div class="brand-sub">
+                Welcome, <strong>{{ session.get('username') }}</strong> 👋
+              </div>
+            </div>
+          </div>
+
+          <button onclick="toggleTheme()" class="theme-toggle" id="themeToggle" title="Toggle theme">
+            <i class="bi bi-moon-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <div class="navbar-wrap">
+    <div class="container">
+      <nav class="glass navbar-glass">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}"><i class="bi bi-grid"></i> Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link logout" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container py-4">
+    <div id="contentCard" class="glass p-4">
+
+      <!-- PAGE HEAD -->
+      <div class="page-head">
+        <div>
+          <h3 class="page-title">
+            <span class="title-icon"><i class="bi bi-info-circle"></i></span>
+            About Us
+          </h3>
+          <div class="muted-note mt-1">Learn about OCMS and our team.</div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+
+        <!-- LEFT -->
+        <div class="col-lg-7">
+          <!-- Our Platform -->
+          <div class="glass section-card mb-3">
+            <div class="section-title">
+              <i class="bi bi-building"></i> Our Platform
+            </div>
+            <p class="mb-0">
+              <b>Online Complaint Management System</b> helps users submit, track, and manage complaints
+              in a simple and organized way. The goal is to reduce manual work, improve response time,
+              and provide transparent complaint tracking.
+            </p>
+          </div>
+
+          <!-- Team -->
+          <div class="glass section-card mb-3">
+            <div class="section-title">
+              <i class="bi bi-people-fill"></i> Our Team
+            </div>
+
+            <div class="row g-3">
+              <div class="col-6 col-md-3">
+                <div class="member h-100">
+                  <img src="{{ url_for('static', filename='image/uday.jpg') }}" alt="Uday">
+                  <div class="name">Uday U. Dhote</div>
+                  <div class="role muted-note">Project Lead & Backend Developer</div>
+                  <span class="tag">Full Stack</span>
+                </div>
+              </div>
+
+              <div class="col-6 col-md-3">
+                <div class="member h-100">
+                  <img src="{{ url_for('static', filename='image/dev.jpg') }}" alt="Member">
+                  <div class="name">Dev G. Patil</div>
+                  <div class="role muted-note">Backend Developer & Database Manager</div>
+                  <span class="tag">Backend</span>
+                </div>
+              </div>
+
+              <div class="col-6 col-md-3">
+                <div class="member h-100">
+                  <img src="{{ url_for('static', filename='image/gautam.jpg') }}" alt="Member">
+                  <div class="name">Gautam S. Samanthula</div>
+                  <div class="role muted-note">Frontend Designer & Resources Manager</div>
+                  <span class="tag">Bootstrap UI</span>
+                </div>
+              </div>
+
+              <div class="col-6 col-md-3">
+                <div class="member h-100">
+                  <img src="{{ url_for('static', filename='image/pruthviraj.jpeg') }}" alt="Member">
+                  <div class="name">Pruthviraj R. Rajput</div>
+                  <div class="role muted-note">Testing & Support</div>
+                  <span class="tag">QA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mission -->
+          <div class="glass section-card mb-3">
+            <div class="section-title">
+              <i class="bi bi-bullseye"></i> Our Mission
+            </div>
+            <p class="mb-0">
+              Our mission is to provide a fast, reliable, and user-friendly system for handling complaints.
+              We focus on clear communication, proper categorization, and status updates so users always
+              know what’s happening.
+            </p>
+          </div>
+
+          <!-- Key Features -->
+          <div class="glass section-card mb-3">
+            <div class="section-title">
+              <i class="bi bi-stars"></i> Key Features
+            </div>
+            <p class="mb-0">
+              • User Registration & Login <br>
+              • Complaint Registration <br>
+              • Track Complaints with Status <br>
+              • View Complaint Details <br>
+              • Edit / Delete Complaints <br>
+              • Admin Management (Status update & monitoring) <br>
+              • Professional UI with Dark/Light mode
+            </p>
+          </div>
+
+          <!-- Security -->
+          <div class="glass section-card">
+            <div class="section-title">
+              <i class="bi bi-shield-check"></i> Security
+            </div>
+            <p class="mb-0">
+              We use session-based authentication and user-specific access control, so each user can
+              view only their own complaints. Actions like delete are protected with confirmation prompts.
+              <br><br>
+              <small class="muted-note">
+                Tip: Always keep your password private and log out after using a shared computer.
+              </small>
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col-lg-5">
+          <div class="glass section-card h-100">
+            <div class="section-title">
+              <i class="bi bi-gear"></i> System Info
+            </div>
+
+            <div class="glass p-3 mb-3">
+              <div class="d-flex gap-2">
+                <div class="title-icon" style="width:40px;height:40px;border-radius:14px;">
+                  <i class="bi bi-person-badge"></i>
+                </div>
+                <div>
+                  <div class="fw-bold">Developer</div>
+                  <div class="muted-note">Uday Dhote & Team</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass p-3 mb-3">
+              <div class="d-flex gap-2">
+                <div class="title-icon" style="width:40px;height:40px;border-radius:14px;">
+                  <i class="bi bi-calendar-check"></i>
+                </div>
+                <div>
+                  <div class="fw-bold">Version</div>
+                  <div class="muted-note">v1.0 (2026)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass p-3 mb-3">
+              <div class="d-flex gap-2">
+                <div class="title-icon" style="width:40px;height:40px;border-radius:14px;">
+                  <i class="bi bi-cpu"></i>
+                </div>
+                <div>
+                  <div class="fw-bold">Technology</div>
+                  <div class="muted-note">Flask • SQLite • Bootstrap</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass p-3 mb-3">
+              <div class="d-flex gap-2">
+                <div class="title-icon" style="width:40px;height:40px;border-radius:14px;">
+                  <i class="bi bi-envelope"></i>
+                </div>
+                <div>
+                  <div class="fw-bold">Support</div>
+                  <div class="muted-note">Use the Contact Us page to reach support.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="muted-note text-center mb-3">
+              Need help using the system?<br>
+              Open the user guide PDF or contact support.
+            </div>
+
+            <a class="btn btn-primary-soft"
+               href="{{ url_for('static', filename='pdfs/Complaint_Management_System_User_Guide.pdf') }}"
+               target="_blank">
+              <i class="bi bi-book"></i> View User Guide
+            </a>
+
+              <!-- ✅ Feedback (Same Style Button) -->
+            <a class="btn btn-primary-soft mt-3" 
+              href="{{ url_for('feedback') }}" class="social-btn">
+              <i class="bi bi-chat-dots"></i> Give Us Feedback
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div id="footerCard" class="glass footer-card">
+        <div class="fw-semibold">
+          Designed, Developed &amp; Maintained by <strong>Uday U. Dhote &amp; Team</strong>
+        </div>
+        <div class="divider"></div>
+        <div class="footer-muted">© 2026 Online Complaint Management System</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    const topHeaderCard = document.getElementById("topHeaderCard");
+    const contentCard = document.getElementById("contentCard");
+    const footerCard = document.getElementById("footerCard");
+
+    function applyTheme(isDark){
+      if(isDark){
+        toggleBtn.innerHTML = '<i class="bi bi-sun-fill"></i>';
+        topHeaderCard.classList.add("glass-dark");
+        contentCard.classList.add("glass-dark");
+        footerCard.classList.add("glass-dark");
+      } else {
+        toggleBtn.innerHTML = '<i class="bi bi-moon-fill"></i>';
+        topHeaderCard.classList.remove("glass-dark");
+        contentCard.classList.remove("glass-dark");
+        footerCard.classList.remove("glass-dark");
+      }
+    }
+
+    function toggleTheme(){
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+      applyTheme(isDark);
+    }
+
+    window.onload = () => {
+      const saved = localStorage.getItem("theme") || "light";
+      if(saved === "dark") document.body.classList.add("dark-mode");
+      applyTheme(saved === "dark");
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
